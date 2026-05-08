@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zina's Easy Cut | Simple Sandwich Meals - 800 kcal Deficit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f1722 0%, #0a0f18 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 2rem 1.5rem;
+            color: #EFF3F8;
+            min-height: 100vh;
+        }
+
+        /* Modern container */
+        .easy-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(12, 18, 30, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 2.2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem 1.8rem;
+        }
+
+        /* Header */
+        .hero-simple {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed rgba(255, 140, 70, 0.4);
+        }
+        .hero-simple h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FACC15, #F97316, #EF4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .hero-simple p {
+            color: #9CA3AF;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .deficit-circle {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(239, 68, 68, 0.2);
+            padding: 8px 22px;
+            border-radius: 80px;
+            margin-top: 16px;
+            font-weight: 600;
+            border: 1px solid #EF4444;
+            font-size: 0.9rem;
+        }
+
+        /* Language switch */
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+        .lang-btn {
+            background: #111827;
+            border: 1px solid #334155;
+            padding: 7px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #CBD5E1;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+        .lang-btn.active {
+            background: #EF4444;
+            border-color: #F97316;
+            color: #0F0F1A;
+            box-shadow: 0 0 10px rgba(239,68,68,0.4);
+        }
+
+        /* Stats row */
+        .quick-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 2rem;
+        }
+        .stat-chip {
+            background: #0f172acc;
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            border: 1px solid #F9731655;
+        }
+        .stat-chip i {
+            color: #FACC15;
+            margin-right: 6px;
+        }
+
+        /* Meal cards - sandwich style */
+        .meals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .meal-simple {
+            background: rgba(15, 25, 40, 0.7);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.06);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .meal-simple:hover {
+            border-color: #F9731680;
+            transform: translateY(-2px);
+        }
+        .meal-header-simple {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.3);
+        }
+        .meal-icon {
+            font-size: 1.8rem;
+        }
+        .meal-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .meal-time {
+            margin-right: auto;
+            font-size: 0.7rem;
+            background: #00000055;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .meal-content-simple {
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+        .ingredients {
+            flex: 2;
+            min-width: 230px;
+        }
+        .ingredients ul {
+            list-style: none;
+        }
+        .ingredients li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.65rem 0;
+            border-bottom: 1px dashed #2d3a5e;
+            font-size: 0.9rem;
+        }
+        .food-item {
+            font-weight: 500;
+            color: #FCD34D;
+        }
+        .food-quantity {
+            color: #CBD5E1;
+        }
+        .macro-simple {
+            flex: 1;
+            background: #00000044;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            border-left: 3px solid #FACC15;
+            min-width: 150px;
+        }
+        .macro-row-simple {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* totals bar */
+        .totals-bar {
+            background: linear-gradient(95deg, #0B0E1A, #070A12);
+            border-radius: 1.3rem;
+            padding: 1rem 1.8rem;
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #EF444455;
+        }
+        .totals-group {
+            display: flex;
+            gap: 1.3rem;
+            flex-wrap: wrap;
+        }
+        .totals-badge {
+            background: #00000044;
+            padding: 5px 18px;
+            border-radius: 50px;
+        }
+        .totals-badge .label {
+            color: #9CA3AF;
+            font-size: 0.7rem;
+        }
+        .totals-badge .value {
+            color: #FACC15;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-left: 6px;
+        }
+        .tip-note {
+            background: #1e1b2b;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6C7A91;
+        }
+
+        @media (max-width: 720px) {
+            .easy-container { padding: 1rem; }
+            .meal-header-simple { flex-wrap: wrap; }
+            .meal-content-simple { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="easy-container" id="app">
+    <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en">🇬🇧 ENGLISH</button>
+        <button class="lang-btn" id="btn-ar">🇸🇦 العربية</button>
+    </div>
+
+    <div class="hero-simple">
+        <h1><i class="fas fa-sandwich"></i> SANDWICH CUT <i class="fas fa-fire"></i></h1>
+        <p>Simple meals • Mostly sandwiches • Easy & effective fat loss</p>
+        <div class="deficit-circle" id="deficitDisplay">
+            <i class="fas fa-chart-line"></i> <span id="deficitText">Daily 800 kcal deficit</span>
+        </div>
+    </div>
+
+    <div class="quick-stats" id="statsRow"></div>
+    <div class="meals-list" id="mealsContainer"></div>
+    <div class="totals-bar" id="totalsSection"></div>
+    <footer>
+        <i class="fas fa-utensils"></i> Meal plan for Zina: easy sandwiches + one solid meal + light dinner | 800 cal deficit, whole foods, no protein powders.
+    </footer>
+</div>
+
+<script>
+    // Meal plan: focus on sandwiches for breakfast & snacks, one main meal, light evening
+    const mealsPlan = [
+        {
+            id: 1,
+            icon: "🥪🌅",
+            en: { name: "Breakfast Sandwich", time: "9:30 AM", items: [
+                { item: "Whole grain bread (2 slices)", qty: "2 slices" },
+                { item: "Cottage cheese (1%)", qty: "120g" },
+                { item: "Scrambled egg whites", qty: "3 whites (90g)" },
+                { item: "Sliced cucumber & tomato", qty: "80g" },
+                { item: "Olive oil (drizzle)", qty: "5ml" }
+            ], macros: { cal: "380", pro: "32g", carb: "34g", fat: "13g" } },
+            ar: {}
+        },
+        {
+            id: 2,
+            icon: "🐟🥪",
+            en: { name: "Tuna Sandwich (High Protein)", time: "12:30 PM", items: [
+                { item: "Whole wheat pita / bread", qty: "1 medium (60g)" },
+                { item: "Tuna in water (drained)", qty: "120g" },
+                { item: "Greek yogurt (instead of mayo)", qty: "30g" },
+                { item: "Lettuce & red onion", qty: "70g" },
+                { item: "Pickles", qty: "30g" }
+            ], macros: { cal: "365", pro: "38g", carb: "30g", fat: "9g" } },
+            ar: {}
+        },
+        {
+            id: 3,
+            icon: "🍗🍚",
+            en: { name: "Main Meal - Chicken & Veggies", time: "3:30 PM", items: [
+                { item: "Grilled chicken breast", qty: "170g" },
+                { item: "Brown rice (cooked)", qty: "120g" },
+                { item: "Roasted zucchini & bell peppers", qty: "200g" },
+                { item: "Olive oil", qty: "8ml" }
+            ], macros: { cal: "460", pro: "45g", carb: "38g", fat: "14g" } },
+            ar: {}
+        },
+        {
+            id: 4,
+            icon: "🥚🥙",
+            en: { name: "Egg & Avocado Sandwich", time: "6:00 PM", items: [
+                { item: "Sourdough / rye bread", qty: "1 slice (40g)" },
+                { item: "Boiled eggs (2 whole)", qty: "2 eggs" },
+                { item: "Avocado (mashed)", qty: "40g" },
+                { item: "Arugula", qty: "40g" },
+                { item: "Lemon pepper", qty: "to taste" }
+            ], macros: { cal: "340", pro: "19g", carb: "22g", fat: "20g" } },
+            ar: {}
+        },
+        {
+            id: 5,
+            icon: "🌙🥣",
+            en: { name: "Light Evening Bowl", time: "8:30 PM", items: [
+                { item: "Greek yogurt 0%", qty: "150g" },
+                { item: "Handful of berries", qty: "70g" },
+                { item: "Chia seeds", qty: "6g" }
+            ], macros: { cal: "145", pro: "16g", carb: "14g", fat: "3g" } },
+            ar: {}
+        }
+    ];
+
+    function computeTotal() {
+        let cal = 0, pro = 0, carb = 0, fat = 0;
+        mealsPlan.forEach(meal => {
+            const m = meal.en.macros;
+            cal += parseInt(m.cal) || 0;
+            pro += parseInt(m.pro) || 0;
+            carb += parseInt(m.carb) || 0;
+            fat += parseInt(m.fat) || 0;
+        });
+        return { cal, pro, carb, fat };
+    }
+
+    const totals = computeTotal(); // ~ 1690? let's check: 380+365+460+340+145 = 1690. Deficit 800 -> maintenance ~2490, great for fat loss.
+    let currentLang = 'en';
+
+    function render() {
+        const container = document.getElementById('mealsContainer');
+        const statsDiv = document.getElementById('statsRow');
+        const totalsDiv = document.getElementById('totalsSection');
+        const deficitSpan = document.getElementById('deficitText');
+        if (!container) return;
+
+        let mealsHtml = '';
+        for (let meal of mealsPlan) {
+            const data = meal.en;
+            const items = data.items;
+            let itemsHtml = '';
+            items.forEach(it => {
+                itemsHtml += `<li><span class="food-item">${it.item}</span> <span class="food-quantity">${it.qty}</span></li>`;
+            });
+            mealsHtml += `
+                <div class="meal-simple">
+                    <div class="meal-header-simple">
+                        <div class="meal-icon">${meal.icon}</div>
+                        <div class="meal-name">${data.name}</div>
+                        <div class="meal-time"><i class="far fa-clock"></i> ${data.time}</div>
+                    </div>
+                    <div class="meal-content-simple">
+                        <div class="ingredients">
+                            <ul>${itemsHtml}</ul>
+                        </div>
+                        <div class="macro-simple">
+                            <div class="macro-row-simple"><span><i class="fas fa-fire"></i> Calories</span> <strong>${data.macros.cal}</strong></div>
+                            <div class="macro-row-simple"><span><i class="fas fa-dumbbell"></i> Protein</span> <strong>${data.macros.pro}</strong></div>
+                            <div class="macro-row-simple"><span><i class="fas fa-bread-slice"></i> Carbs</span> <strong>${data.macros.carb}</strong></div>
+                            <div class="macro-row-simple"><span><i class="fas fa-oil-can"></i> Fats</span> <strong>${data.macros.fat}</strong></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = mealsHtml;
+
+        statsDiv.innerHTML = `
+            <div class="stat-chip"><i class="fas fa-calendar-week"></i> 5 meals/day</div>
+            <div class="stat-chip"><i class="fas fa-sandwich"></i> Mostly sandwiches</div>
+            <div class="stat-chip"><i class="fas fa-chart-simple"></i> 800 cal deficit</div>
+            <div class="stat-chip"><i class="fas fa-weight-scale"></i> High protein ~150g</div>
+        `;
+
+        totalsDiv.innerHTML = `
+            <div class="totals-group">
+                <div class="totals-badge"><span class="label">🔥 TOTAL CALORIES</span> <span class="value">${totals.cal} kcal</span></div>
+                <div class="totals-badge"><span class="label">🥩 PROTEIN</span> <span class="value">${totals.pro}g</span></div>
+                <div class="totals-badge"><span class="label">🍚 CARBS</span> <span class="value">${totals.carb}g</span></div>
+                <div class="totals-badge"><span class="label">🥑 FAT</span> <span class="value">${totals.fat}g</span></div>
+            </div>
+            <div class="tip-note"><i class="fas fa-lightbulb"></i> ${currentLang === 'en' ? '800 kcal deficit = ~0.8kg fat loss per week • keep meals simple' : 'عجز 800 سعرة = خسارة 0.8كجم أسبوعياً • وجبات سهلة'}</div>
+        `;
+        if (deficitSpan) deficitSpan.innerText = currentLang === 'en' ? 'Daily 800 kcal deficit' : 'عجز يومي 800 سعرة';
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        const btnEn = document.getElementById('btn-en');
+        const btnAr = document.getElementById('btn-ar');
+        const deficitSpan = document.getElementById('deficitText');
+        const tipSpan = document.querySelector('.tip-note');
+        
+        if (lang === 'en') {
+            btnEn.classList.add('active');
+            btnAr.classList.remove('active');
+            document.body.setAttribute('dir', 'ltr');
+            document.querySelector('.easy-container').style.direction = 'ltr';
+            document.body.style.textAlign = 'left';
+            if (deficitSpan) deficitSpan.innerText = 'Daily 800 kcal deficit';
+            if (tipSpan) tipSpan.innerHTML = '<i class="fas fa-lightbulb"></i> 800 kcal deficit = ~0.8kg fat loss per week • keep meals simple';
+            // change hero text
+            document.querySelector('.hero-simple p').innerHTML = 'Simple meals • Mostly sandwiches • Easy & effective fat loss';
+            document.querySelector('footer').innerHTML = '<i class="fas fa-utensils"></i> Meal plan for Zina: easy sandwiches + one solid meal + light evening | 800 cal deficit, whole foods, no protein powders.';
+        } else {
+            btnAr.classList.add('active');
+            btnEn.classList.remove('active');
+            document.body.setAttribute('dir', 'rtl');
+            document.querySelector('.easy-container').style.direction = 'rtl';
+            document.body.style.textAlign = 'right';
+            if (deficitSpan) deficitSpan.innerText = 'عجز يومي 800 سعرة';
+            if (tipSpan) tipSpan.innerHTML = '<i class="fas fa-lightbulb"></i> عجز 800 سعرة = خسارة 0.8كجم أسبوعياً • وجبات سهلة';
+            document.querySelector('.hero-simple p').innerHTML = 'وجبات سهلة • أغلبها سندوتشات • تنشيف فعال';
+            document.querySelector('footer').innerHTML = '<i class="fas fa-utensils"></i> نظام زينة: سندوتشات + وجبة أساسية + عشاء خفيف | عجز 800 سعرة، أطعمة طبيعية بدون مكملات.';
+        }
+        render();
+    }
+
+    document.getElementById('btn-en').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('btn-ar').addEventListener('click', () => setLanguage('ar'));
+    setLanguage('en');
+</script>
+</body>
+</html>
